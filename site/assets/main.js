@@ -43,35 +43,12 @@
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
-  var yandexFormFrames = Array.prototype.slice.call(document.querySelectorAll('.yandex-form-frame'));
-  yandexFormFrames.forEach(function (frame) {
-    frame.dataset.formEngaged = 'false';
-    frame.addEventListener('focus', function () {
-      frame.dataset.formEngaged = 'true';
-    });
-  });
-
-  function syncYandexFormTheme(theme) {
-    yandexFormFrames.forEach(function (frame) {
-      if (frame.dataset.formEngaged === 'true') return;
-      try {
-        var formUrl = new URL(frame.getAttribute('src'), window.location.href);
-        formUrl.searchParams.set('theme', theme === 'dark' ? 'dark-hc' : 'light-hc');
-        var nextSrc = formUrl.toString();
-        if (frame.src !== nextSrc) frame.src = nextSrc;
-      } catch (e) {}
-    });
-  }
-
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    syncYandexFormTheme(theme);
     try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1113' : '#f7f5f0');
   }
-
-  syncYandexFormTheme(currentTheme());
 
   if (toggle) {
     toggle.addEventListener('click', function () {
@@ -193,7 +170,52 @@
     Array.prototype.forEach.call(fills, function (el) { fillObs.observe(el); });
   }
 
-  /* ------------------- Форма заявки → Telegram ------------------- */
+  /* ----------------------- Цели Метрики -------------------------- */
+  // Цели создаются в интерфейсе Метрики (Настройка → Цели → Создать цель),
+  // здесь — только отправка сигнала со счётчика 114174819.
+  var GOALS = {
+    form: 'form_submit',
+    telegram: 'telegram_click',
+    email: 'email_click',
+    pdf: 'pdf_download',
+    sample: 'sample_report_view'
+  };
+
+  function reachGoal(name) {
+    if (!name) return;
+    try {
+      if (typeof window.ym === 'function') window.ym('reachGoal', name);
+    } catch (e) {}
+  }
+
+  /* Источник заявки: из меток текущего URL. Без меток — обычный визит с сайта. */
+  function leadSource() {
+    var p = new URLSearchParams(window.location.search);
+    var src = p.get('utm_source');
+    var cmp = p.get('utm_campaign');
+    var ctr = p.get('utm_content');
+    var parts = [src, cmp, ctr].filter(Boolean);
+    if (!parts.length) return isEN ? 'Source: website' : 'Источник: сайт';
+    return (isEN ? 'Source: ' : 'Источник: ') + parts.join(' / ');
+  }
+
+  /* --------------- Telegram-ссылки: цель + готовый текст --------- */
+  Array.prototype.slice.call(document.querySelectorAll('a.tg-link')).forEach(function (a) {
+    var topic = a.getAttribute('data-tg') || '';
+    var lines = [isEN ? 'Hello, Marian! I would like to discuss a project.'
+                     : 'Здравствуйте, Марьян! Хочу обсудить проект.'];
+    if (topic) lines.push((isEN ? 'Topic: ' : 'Тема: ') + topic);
+    lines.push(leadSource());
+    a.setAttribute('href', 'https://t.me/Mark0nya?text=' + encodeURIComponent(lines.join('\n')));
+    a.addEventListener('click', function () { reachGoal(GOALS.telegram); });
+  });
+
+  /* ------------------------ Скачивание PDF ----------------------- */
+  Array.prototype.slice.call(document.querySelectorAll('a[download]')).forEach(function (a) {
+    a.addEventListener('click', function () { reachGoal(GOALS.pdf); });
+  });
+
+  /* --------------------- Форма заявки → Telegram ---------------- */
   var form = document.getElementById('leadForm');
 
   if (form) {
@@ -213,11 +235,21 @@
       if (message) lines.push(t.formMessage + message);
       if (contact) lines.push(t.formContact + contact);
       lines.push(t.formFooter);
+      lines.push(leadSource());
 
       var url = 'https://t.me/Mark0nya?text=' + encodeURIComponent(lines.join('\n'));
+      reachGoal(GOALS.form);
       window.open(url, '_blank', 'noopener');
     });
   }
+
+  /* ----------------------- Клик по e-mail ----------------------- */
+  Array.prototype.slice.call(document.querySelectorAll('a.email-link')).forEach(function (a) {
+    a.addEventListener('click', function () { reachGoal(GOALS.email); });
+  });
+
+  /* -------- Просмотр образца заключения (для ретаргетинга) ------ */
+  if (document.body.getAttribute('data-page') === 'sample-report') reachGoal(GOALS.sample);
 
   /* --------------------------- Год ----------------------------- */
   var year = document.getElementById('year');

@@ -28,4 +28,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mariankrotov.com/en/articles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mariankrotov.com/articles/"/>
   </url>
+  <url>
+    <loc>https://mariankrotov.com/sample-report/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mariankrotov.com/sample-report/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mariankrotov.com/sample-report/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mariankrotov.com/sample-report/"/>
+  </url>
+  <url>
+    <loc>https://mariankrotov.com/sample-report/en/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mariankrotov.com/sample-report/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mariankrotov.com/sample-report/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mariankrotov.com/sample-report/"/>
+  </url>
+  <url>
+    <loc>https://mariankrotov.com/privacy/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mariankrotov.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mariankrotov.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mariankrotov.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mariankrotov.com/en/privacy/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mariankrotov.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mariankrotov.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mariankrotov.com/privacy/"/>
+  </url>
 </urlset>
