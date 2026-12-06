@@ -28,8 +28,8 @@
 <meta name="twitter:image" content="https://mariankrotov.com/assets/og-cover.png">
 <meta name="twitter:image:alt" content="Марьян Кротов — независимый консультант по девелопменту">
 <link rel="stylesheet" href="assets/fonts.css?v=20261206">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/vEFI2_tTDB4M7-auWDN0ahZJW1gf8te1Xb7GlMo.woff2"><link rel="stylesheet" href="assets/styles.css?v=20261206">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/SourceSerif4-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Manrope-normal.woff2"><link rel="stylesheet" href="assets/styles.css?v=20261206">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f5e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f7f5f0' text-anchor='middle'%3EМК%3C/text%3E%3C/svg%3E">
 <script>
 (function(){
@@ -912,6 +912,11 @@
           </div>
           <label class="field"><span>О проекте</span><textarea name="message" rows="4" placeholder="Стадия, что отклоняется от плана, какое решение впереди"></textarea></label>
           <label class="field"><span>Связь</span><input type="text" name="contact" autocomplete="email" placeholder="Telegram или e-mail"></label>
+          <label class="field-check">
+            <input type="checkbox" name="consent" id="leadConsent">
+            <span>Согласен на обработку персональных данных — <a href="/privacy/">политика обработки персональных данных</a>. Данные не уходят на сервер сайта: форма собирает текст и открывает Telegram.</span>
+          </label>
+          <p class="field-error" id="leadError" role="alert">Отметьте согласие на обработку персональных данных — без него заявку отправить нельзя.</p>
           <button class="btn btn-primary btn-block" type="submit">Отправить заявку в Telegram</button>
           <p class="form-note">Форма откроется в Telegram с готовым текстом — отправьте его одним нажатием. Документы для разговора не нужны. · <a href="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec" target="_blank" rel="noopener noreferrer">Форма в Яндекс Формах</a> · <a href="/privacy/">Политика обработки персональных данных</a></p>
         </form>
