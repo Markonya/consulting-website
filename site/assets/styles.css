@@ -1124,17 +1124,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 
-/* Yandex Forms embed */
-.yandex-form-frame {
-  display: block;
-  width: 100%;
-  min-height: 1080px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--surface);
-}
-@media (max-width: 640px) {
-  .yandex-form-frame { min-height: 1320px; }
 }
 
 /* ---------------------------------- Footer --------------------------------- */
