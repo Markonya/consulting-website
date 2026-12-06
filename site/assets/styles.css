@@ -19,6 +19,7 @@
   --accent-soft:   rgba(47, 111, 94, .08);
   --accent-line:   rgba(47, 111, 94, .24);
   --warm:          #c97b3f;
+  --danger:        #b4432e;
   --mark-fg:       #f7f5f0;
   --shadow-sm:     0 1px 2px rgba(20, 23, 30, .04);
   --shadow-md:     0 6px 24px -10px rgba(20, 23, 30, .16);
@@ -50,6 +51,7 @@
   --accent-soft:   rgba(92, 187, 156, .10);
   --accent-line:   rgba(92, 187, 156, .28);
   --warm:          #d9945c;
+  --danger:        #e2896f;
   --mark-fg:       #0f1113;
   --shadow-sm:     0 1px 2px rgba(0, 0, 0, .30);
   --shadow-md:     0 6px 24px -10px rgba(0, 0, 0, .55);
@@ -74,6 +76,8 @@ body {
   line-height: 1.65;
   font-weight: 400;
   letter-spacing: var(--track);
+  /* Начертания настоящие (вариативные шрифты) — синтетический жир не нужен. */
+  font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color .35s ease, color .35s ease;
@@ -1122,6 +1126,33 @@ button, input, textarea { font: inherit; color: inherit; }
   color: var(--muted);
   line-height: 1.55;
 }
+.field-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.field-check input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.field-check a { color: var(--muted); text-decoration: underline; }
+.field-check a:hover { color: var(--ink); }
+.field-error {
+  display: none;
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+.field-error.is-visible { display: block; }
 
 
 }
