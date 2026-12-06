@@ -221,6 +221,14 @@
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var consent = form.querySelector('input[name="consent"]');
+      var error = document.getElementById('leadError');
+      if (consent && !consent.checked) {
+        if (error) error.classList.add('is-visible');
+        if (consent.focus) consent.focus();
+        return;
+      }
+      if (error) error.classList.remove('is-visible');
       var data = new FormData(form);
       var name = (data.get('name') || '').toString().trim();
       var company = (data.get('company') || '').toString().trim();
