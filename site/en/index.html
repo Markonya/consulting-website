@@ -27,10 +27,9 @@
 <meta name="twitter:description" content="Independent audit of residential projects in Northwest Russia before funding decisions or after CAPEX slippage. Start with a free 30-minute introductory call; no documents needed.">
 <meta name="twitter:image" content="https://mariankrotov.com/assets/og-cover.png">
 <meta name="twitter:image:alt" content="Marian Krotov — independent real estate development consultant">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/fonts.css?v=20261206">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/vEFI2_tTDB4M7-auWDN0ahZJW1gf8te1Xb7GlMo.woff2"><link rel="stylesheet" href="../assets/styles.css?v=20261206">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f5e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f7f5f0' text-anchor='middle'%3E%D0%9C%D0%9A%3C/text%3E%3C/svg%3E">
 <script>
 (function(){
@@ -210,7 +209,7 @@
 }
 </script>
 </head>
-<body>
+<body data-page="main">
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -848,7 +847,7 @@
           <li>When must the decision be made, and what is blocking it now?</li>
         </ul>
         <p class="price-note">The introductory call is free. If an audit would help, we agree its scope, timing and fee before any documents are shared.</p>
-        <a class="btn btn-primary btn-block" href="https://t.me/Mark0nya" target="_blank" rel="noopener noreferrer">Request an introductory call on Telegram</a>
+        <a class="btn btn-primary btn-block tg-link" data-tg="Introductory call, 30 minutes" href="https://t.me/Mark0nya" target="_blank" rel="noopener noreferrer">Request an introductory call on Telegram</a>
       </article>
       <article class="price-card">
         <p class="mono-label">Report structure preview</p>
@@ -879,14 +878,14 @@
 
     <div class="contact-grid">
       <div class="contact-channels reveal">
-        <a class="channel" href="https://t.me/Mark0nya" target="_blank" rel="noopener noreferrer">
+        <a class="channel tg-link" data-tg="Contact via Telegram" href="https://t.me/Mark0nya" target="_blank" rel="noopener noreferrer">
           <span class="channel-ico">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           </span>
           <span class="channel-body"><em class="mono-label">Telegram — personal account</em><strong>@Mark0nya</strong></span>
           <svg class="channel-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a class="channel" href="mailto:krotovmarik@gmail.com">
+        <a class="channel email-link" href="mailto:krotovmarik@gmail.com">
           <span class="channel-ico">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </span>
@@ -905,10 +904,16 @@
       <div class="contact-form reveal ym-hide-content" style="--d:.08s">
         <p class="mono-label">Website inquiry</p>
         <h3>Briefly tell me about your project</h3>
-        <p class="form-note">Responses are stored in Yandex Forms.</p>
-        <script src="https://forms.yandex.ru/_static/embed.js"></script>
-        <iframe class="yandex-form-frame" src="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec?iframe=1&amp;theme=light-hc" frameborder="0" name="ya-form-6afe0e089029027820c3f6ec" title="Website inquiry form" width="650" height="1100" loading="lazy"></iframe>
-        <p class="form-note"><a href="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec" target="_blank" rel="noopener noreferrer">Open the form separately</a> · <a href="/en/privacy/">Personal data notice</a></p>
+        <form id="leadForm" novalidate>
+          <div class="form-row">
+            <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="How should I address you"></label>
+            <label class="field"><span>Company and role</span><input type="text" name="company" autocomplete="organization" placeholder="Developer, investor, project director"></label>
+          </div>
+          <label class="field"><span>About the project</span><textarea name="message" rows="4" placeholder="Stage, what deviates from the plan, which decision is ahead"></textarea></label>
+          <label class="field"><span>Best way to reach you</span><input type="text" name="contact" autocomplete="email" placeholder="Telegram or e-mail"></label>
+          <button class="btn btn-primary btn-block" type="submit">Send the inquiry on Telegram</button>
+          <p class="form-note">The form opens Telegram with a ready message — just press send. No documents are needed for the first call. · <a href="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec" target="_blank" rel="noopener noreferrer">Yandex Forms version</a> · <a href="/en/privacy/">Personal data notice</a></p>
+        </form>
       </div>
     </div>
   </div>
@@ -945,6 +950,6 @@
   </div>
 </footer>
 
-<script src="../assets/main.js"></script>
+<script src="../assets/main.js?v=20261206"></script>
 </body>
 </html>
