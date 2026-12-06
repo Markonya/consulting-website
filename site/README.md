@@ -109,13 +109,13 @@ Manrope и JetBrains Mono (SIL Open Font License 1.1), файлы лежат в 
 
 **Кэш ассетов.** В `netlify.toml` для `/assets/*` задан `Cache-Control: public,
 max-age=31536000, immutable`. Имена файлов не хешируются, поэтому версия зашита
-в сами ссылки: `assets/styles.css?v=20261206`. **При замене файла поднимите версию
+в сами ссылки: `assets/styles.css?v=20261207`. **При замене файла поднимите версию
 во всех ссылках на него** — иначе браузер до года будет отдавать старый файл.
 Для PDF исключение: `/assets/*.pdf` живут с суточным кэшем, версия им не нужна.
 Шрифты лежат по собственным именам (`SourceSerif4-normal.woff2` и другие), поэтому
 при замене шрифта имя меняется — и старый URL отдаёт 404, а не старый файл.
 
-**Где менять версию.** Версия `20261206` встречается в файлах `index.html`,
+**Где менять версию.** Версия `20261207` встречается в файлах `index.html`,
 `en/index.html`, `articles/index.html`, `en/articles/index.html`, `privacy/index.html`,
 `en/privacy/index.html`, `sample-report/index.html`, `sample-report/en/index.html`.
 
