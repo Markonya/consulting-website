@@ -184,7 +184,7 @@
   function reachGoal(name) {
     if (!name) return;
     try {
-      if (typeof window.ym === 'function') window.ym('reachGoal', name);
+      if (typeof window.ym === 'function') window.ym(114174819, 'reachGoal', name);
     } catch (e) {}
   }
 
