@@ -285,6 +285,12 @@ server {
 требует поднять версию в ссылках (`?v=...`), иначе браузер до года будет
 отдавать старый файл из immutable-кэша.
 
+**Как публикуется.** Netlify собирает ветку `main`, но продакшен-деплой не всегда
+подхватывает новые коммиты автоматически: если сайт не обновился, в панели Netlify
+(Deploys) запускается **Clear build cache and deploy site** либо публикуется свежий
+deploy preview вручную. Перед публикацией стоит убедиться, что в Deploys указана
+сборка с актуального коммита `main`.
+
 **Проверка после деплоя.** `https://mariankrotov.com/assets/fonts.css` — 200
 и четыре `@font-face`; `https://mariankrotov.com/assets/fonts/SourceSerif4-normal.woff2`
 — 200 с типом `font/woff2`; в `sitemap.xml` — 8 URL; на главной есть `#leadForm`

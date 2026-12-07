@@ -912,7 +912,7 @@
           <label class="field"><span>About the project</span><textarea name="message" rows="4" placeholder="Stage, what deviates from the plan, which decision is ahead"></textarea></label>
           <label class="field"><span>Best way to reach you</span><input type="text" name="contact" autocomplete="email" placeholder="Telegram or e-mail"></label>
           <label class="field-check">
-            <input type="checkbox" name="consent" id="leadConsent">
+            <input type="checkbox" name="consent" id="leadConsent" aria-describedby="leadError">
             <span>I agree to the processing of personal data — <a href="/en/privacy/">personal data notice</a>. Nothing is sent to the website server: the form composes the text and opens Telegram.</span>
           </label>
           <p class="field-error" id="leadError" role="alert">Please tick the personal data consent box — the inquiry cannot be sent without it.</p>

@@ -913,7 +913,7 @@
           <label class="field"><span>О проекте</span><textarea name="message" rows="4" placeholder="Стадия, что отклоняется от плана, какое решение впереди"></textarea></label>
           <label class="field"><span>Связь</span><input type="text" name="contact" autocomplete="email" placeholder="Telegram или e-mail"></label>
           <label class="field-check">
-            <input type="checkbox" name="consent" id="leadConsent">
+            <input type="checkbox" name="consent" id="leadConsent" aria-describedby="leadError">
             <span>Согласен на обработку персональных данных — <a href="/privacy/">политика обработки персональных данных</a>. Данные не уходят на сервер сайта: форма собирает текст и открывает Telegram.</span>
           </label>
           <p class="field-error" id="leadError" role="alert">Отметьте согласие на обработку персональных данных — без него заявку отправить нельзя.</p>

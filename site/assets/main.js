@@ -225,10 +225,12 @@
       var error = document.getElementById('leadError');
       if (consent && !consent.checked) {
         if (error) error.classList.add('is-visible');
+        if (consent) consent.setAttribute('aria-invalid', 'true');
         if (consent.focus) consent.focus();
         return;
       }
       if (error) error.classList.remove('is-visible');
+      if (consent) consent.removeAttribute('aria-invalid');
       var data = new FormData(form);
       var name = (data.get('name') || '').toString().trim();
       var company = (data.get('company') || '').toString().trim();
