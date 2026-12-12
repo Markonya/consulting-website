@@ -150,10 +150,6 @@ button, input, textarea { font: inherit; color: inherit; }
   min-height: var(--header-h);
   max-width: var(--container);
   margin: 0 auto;
-  position: sticky;
-  top: 0;
-  z-index: 101;
-  background: inherit;
 }
 .site-header.is-scrolled {
   border-bottom-color: var(--border-soft);
