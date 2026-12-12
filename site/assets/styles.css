@@ -136,13 +136,24 @@ button, input, textarea { font: inherit; color: inherit; }
   top: 0;
   z-index: 100;
   width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color .3s ease, background-color .3s ease;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: var(--header-h);
+  max-width: var(--container);
+  margin: 0 auto;
+  position: sticky;
+  top: 0;
+  z-index: 101;
+  background: inherit;
 }
 .site-header.is-scrolled {
   border-bottom-color: var(--border-soft);
