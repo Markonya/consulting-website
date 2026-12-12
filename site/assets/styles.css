@@ -140,6 +140,8 @@ button, input, textarea { font: inherit; color: inherit; }
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color .3s ease, background-color .3s ease;
+  max-width: var(--container);
+  margin: 0 auto;
 }
 .site-header.is-scrolled {
   border-bottom-color: var(--border-soft);
