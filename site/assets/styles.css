@@ -152,6 +152,7 @@ button, input, textarea { font: inherit; color: inherit; }
   gap: 20px;
   min-height: var(--header-h);
   max-width: 1360px;
+  margin: 0 auto;
 }
 
 .brand { display: flex; align-items: center; gap: 12px; margin-right: 0; flex: 0 0 300px; min-width: 0; }
