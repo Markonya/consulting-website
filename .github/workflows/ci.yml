@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Сборка сайта
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout репозитория
+        uses: actions/checkout@v4
+
+      - name: Установить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Запуск сборки шрифтов (decode-fonts)
+        run: node build/decode-fonts.mjs
+
+      - name: Проверить, что сайт собран
+        run: |
+          test -d site && echo "site/ существует"
+          test -f site/index.html && echo "site/index.html существует"
+          test -d site/assets/fonts && echo "папка со шрифтами существует"
+          ls site/assets/fonts
