@@ -99,7 +99,7 @@
       if (e.target.closest('a')) setNav(false);
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 1080 && !mobileNav.hidden) setNav(false);
+      if (window.innerWidth > 1280 && !mobileNav.hidden) setNav(false);
     });
   }
 
