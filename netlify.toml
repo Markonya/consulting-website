@@ -26,6 +26,18 @@
   status = 301
   force = true
 
+[[redirects]]
+from = "/program-management/*"
+to = "/project-management/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/en/program-management/*"
+to = "/en/project-management/"
+status = 301
+force = true
+
 # Security headers. HSTS is already sent by Netlify
 # (strict-transport-security: max-age=31536000).
 [[headers]]
