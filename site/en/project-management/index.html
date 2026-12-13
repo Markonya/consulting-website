@@ -781,6 +781,35 @@
 ')), '_blank', 'noopener');
   });
 })();
+<script>
+// Language switcher slider
+document.querySelectorAll('.lang-switch').forEach(switcher => {
+  const slider = switcher.querySelector('.lang-slider');
+  const activeLink = switcher.querySelector('a[aria-current="true"]');
+  
+  function updateSlider() {
+    if (!slider || !activeLink) return;
+    const rect = activeLink.getBoundingClientRect();
+    const switcherRect = switcher.getBoundingClientRect();
+    slider.style.transform = `translateX(${rect.left - switcherRect.left}px)`;
+    slider.style.width = `${rect.width}px`;
+  }
+  
+  updateSlider();
+  
+  switcher.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      setTimeout(() => {
+        const newActive = switcher.querySelector('a[aria-current="true"]');
+        if (newActive && newActive !== activeLink) {
+          activeLink.removeAttribute('aria-current');
+          newActive.setAttribute('aria-current', 'true');
+          updateSlider();
+        }
+      }, 50);
+    });
+  });
+});
 </script>
 </body>
 </html>
