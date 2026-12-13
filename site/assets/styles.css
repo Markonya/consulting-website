@@ -130,7 +130,7 @@ button, input, textarea { font: inherit; color: inherit; }
   font-weight: 500;
 }
 
-/* ---------------------------------- Header --------------------------------- */
+/* ---------------------------------- Header (all pages consistent width) --------------------------------- */
 .site-header {
   position: sticky;
   top: 0;
