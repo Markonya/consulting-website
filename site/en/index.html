@@ -984,6 +984,7 @@ document.querySelectorAll('.lang-switch').forEach(switcher => {
         if (newActive && newActive !== activeLink) {
           activeLink.removeAttribute('aria-current');
           newActive.setAttribute('aria-current', 'true');
+          activeLink = newActive;
           updateSlider();
         }
       }, 50);
