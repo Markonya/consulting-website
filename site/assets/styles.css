@@ -201,7 +201,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .header-actions { display: flex; align-items: center; gap: 12px; flex: none; }
 
-/* Переключатель языка */
+/* Переключатель языка как ползунок */
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -210,10 +210,12 @@ button, input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--border-soft);
   border-radius: 10px;
   background: var(--surface-2);
+  position: relative;
 }
 .lang-switch a {
   display: block;
   position: relative;
+  z-index: 1;
   min-width: 36px;
   padding: 5px 8px;
   border-radius: 7px;
@@ -223,15 +225,26 @@ button, input, textarea { font: inherit; color: inherit; }
   letter-spacing: .08em;
   text-align: center;
   color: var(--muted);
-  transition: background-color .2s ease, color .2s ease;
+  transition: color .2s ease;
 }
 .lang-switch a:hover { color: var(--accent); }
 /* область нажатия 45 px по высоте — макет не меняется */
 .lang-switch a::after { content: ""; position: absolute; inset: -10px 0; }
 .lang-switch a[aria-current="true"] {
-  background: var(--accent);
   color: var(--mark-fg);
 }
+.lang-slider {
+  position: absolute;
+  z-index: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 36px;
+  border-radius: 7px;
+  background: var(--accent);
+  transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+  pointer-events: none;
+}
+.lang-slider.translate-x { transform: translateX(38px); }
 
 .theme-toggle {
   position: relative;
@@ -504,6 +517,7 @@ button, input, textarea { font: inherit; color: inherit; }
   font-weight: 600;
   text-align: right;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 /* ---------------------------------- Sections -------------------------------- */
@@ -577,6 +591,7 @@ button, input, textarea { font: inherit; color: inherit; }
   line-height: 1;
   letter-spacing: -.02em;
   margin: 0 0 12px;
+  white-space: nowrap;
 }
 .kpi-value span { color: var(--accent); }
 .kpi-caption { font-size: 15px; color: var(--ink-2); margin-bottom: 26px; }
@@ -1280,6 +1295,8 @@ button, input, textarea { font: inherit; color: inherit; }
   .header-actions { gap: 8px; }
   .lang-switch { padding: 2px; border-radius: 9px; }
   .lang-switch a { min-width: 30px; padding: 4px 5px; font-size: 10.5px; }
+  .lang-slider { top: 2px; bottom: 2px; width: 30px; }
+  .lang-slider.translate-x { transform: translateX(32px); }
 }
 
 /* На самых узких экранах в шапке остаётся монограмма и переключатель языка. */
