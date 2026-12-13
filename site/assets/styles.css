@@ -150,7 +150,7 @@ button, input, textarea { font: inherit; color: inherit; }
   gap: 16px;
   min-height: var(--header-h);
   width: 100%;
-  max-width: var(--container);
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 var(--gutter);
   box-sizing: border-box;
@@ -162,7 +162,7 @@ button, input, textarea { font: inherit; color: inherit; }
   background: color-mix(in srgb, var(--bg) 92%, transparent);
 }
 
-.brand { display: flex; align-items: center; gap: 12px; margin-right: 0; flex: 0 1 auto; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: 0; flex: 0 0 auto; min-width: 0; }
 .brand-mark { color: var(--accent); flex: none; }
 .brand-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; min-width: 0; }
 .brand-text strong {
@@ -177,13 +177,13 @@ button, input, textarea { font: inherit; color: inherit; }
   font-size: 11.5px;
   color: var(--muted);
   letter-spacing: .02em;
-  max-width: 246px;
+  max-width: 220px;
   line-height: 1.35;
 }
 
-.nav { display: flex; align-items: center; gap: 14px; flex: 0 1 auto; min-width: 0; }
+.nav { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 .nav a {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-2);
   position: relative;
   padding: 4px 0;
@@ -1233,7 +1233,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 /* -------------------------------- Responsive -------------------------------- */
-@media (max-width: 1280px) {
+@media (max-width: 1360px) {
   .nav { display: none; }
   .nav-toggle { display: grid; }
   .header-cta { display: none; }
