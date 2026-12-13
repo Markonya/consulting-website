@@ -154,6 +154,7 @@ button, input, textarea { font: inherit; color: inherit; }
   padding: 0 var(--gutter) !important;
   box-sizing: border-box !important;
 }
+/* Netlify deploy trigger: header width fix */
 
 .site-header.is-scrolled {
   border-bottom-color: var(--border-soft);
