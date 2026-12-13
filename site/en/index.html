@@ -963,30 +963,52 @@
 <script src="../assets/main.js?v=20261207"></script>
 <script>
 // Language switcher slider
-document.querySelectorAll('.lang-switch').forEach(switcher => {
-  const slider = switcher.querySelector('.lang-slider');
-  const activeLink = switcher.querySelector('a[aria-current="true"]');
+document.addEventListener('DOMContentLoaded', function() {
+  var switchers = document.querySelectorAll('.lang-switch');
   
-  function updateSlider() {
-    if (!slider || !activeLink) return;
-    const rect = activeLink.getBoundingClientRect();
-    const switcherRect = switcher.getBoundingClientRect();
-    slider.style.transform = `translateX(${rect.left - switcherRect.left}px)`;
-    slider.style.width = `${rect.width}px`;
-  }
-  
-  updateSlider();
-  
-  switcher.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      setTimeout(() => {
-        const newActive = switcher.querySelector('a[aria-current="true"]');
-        if (newActive && newActive !== activeLink) {
-          activeLink.removeAttribute('aria-current');
-          newActive.setAttribute('aria-current', 'true');
-          updateSlider();
+  switchers.forEach(function(switcher) {
+    var slider = switcher.querySelector('.lang-slider');
+    var links = switcher.querySelectorAll('a');
+    
+    if (!slider || links.length < 2) return;
+    
+    function updateSlider() {
+      var activeLink = null;
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].getAttribute('aria-current') === 'true') {
+          activeLink = links[i];
+          break;
         }
-      }, 50);
+      }
+      
+      if (!activeLink) {
+        for (var i = 0; i < links.length; i++) {
+          if (links[i].getAttribute('aria-current') === 'true') {
+            activeLink = links[i];
+            break;
+          }
+        }
+      }
+      
+      if (!activeLink) return;
+      
+      var rect = activeLink.getBoundingClientRect();
+      var switcherRect = switcher.getBoundingClientRect();
+      
+      slider.style.transform = 'translateX(' + (rect.left - switcherRect.left) + 'px)';
+      slider.style.width = rect.width + 'px';
+    }
+    
+    updateSlider();
+    
+    links.forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        for (var i = 0; i < links.length; i++) {
+          links[i].removeAttribute('aria-current');
+        }
+        this.setAttribute('aria-current', 'true');
+        setTimeout(updateSlider, 50);
+      });
     });
   });
 });
