@@ -244,6 +244,7 @@
 
     <div class="header-actions">
       <div class="lang-switch" role="group" aria-label="Site language">
+        <span class="lang-slider"></span>
         <a href="/" lang="ru" hreflang="ru" data-lang-link="ru">RU</a>
         <a href="/en/" lang="en" hreflang="en" data-lang-link="en" aria-current="true">EN</a>
       </div>
@@ -272,6 +273,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Site language">
+      <span class="lang-slider"></span>
       <a href="/" lang="ru" hreflang="ru" data-lang-link="ru">RU</a>
       <a href="/en/" lang="en" hreflang="en" data-lang-link="en" aria-current="true">EN</a>
     </div>
@@ -612,7 +614,7 @@
       <article class="price-card is-featured reveal">
         <p class="mono-label">Main format</p>
         <h3>Express project audit</h3>
-        <p class="price">RUB 250,000+</p>
+        <p class="price">USD 3,000+</p>
         <p class="price-note">The fee is fixed after the project scope is agreed, before work starts.</p>
         <ul class="check-list">
           <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>7 working days from the moment the documents are received</li>
@@ -959,5 +961,35 @@
 </footer>
 
 <script src="../assets/main.js?v=20261207"></script>
+<script>
+// Language switcher slider
+document.querySelectorAll('.lang-switch').forEach(switcher => {
+  const slider = switcher.querySelector('.lang-slider');
+  const activeLink = switcher.querySelector('a[aria-current="true"]');
+  
+  function updateSlider() {
+    if (!slider || !activeLink) return;
+    const rect = activeLink.getBoundingClientRect();
+    const switcherRect = switcher.getBoundingClientRect();
+    slider.style.transform = `translateX(${rect.left - switcherRect.left}px)`;
+    slider.style.width = `${rect.width}px`;
+  }
+  
+  updateSlider();
+  
+  switcher.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      setTimeout(() => {
+        const newActive = switcher.querySelector('a[aria-current="true"]');
+        if (newActive && newActive !== activeLink) {
+          activeLink.removeAttribute('aria-current');
+          newActive.setAttribute('aria-current', 'true');
+          updateSlider();
+        }
+      }, 50);
+    });
+  });
+});
+</script>
 </body>
 </html>
