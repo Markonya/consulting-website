@@ -136,6 +136,8 @@ button, input, textarea { font: inherit; color: inherit; }
   top: 0;
   z-index: 100;
   width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
@@ -148,21 +150,14 @@ button, input, textarea { font: inherit; color: inherit; }
   align-items: center;
   gap: 20px;
   min-height: var(--header-h);
-  max-width: var(--container);
-  margin: 0 auto;
+  width: 100%;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
 }
+
 .site-header.is-scrolled {
   border-bottom-color: var(--border-soft);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: var(--header-h);
-  max-width: 1360px;
-  margin: 0 auto;
 }
 
 .brand { display: flex; align-items: center; gap: 12px; margin-right: 0; flex: 0 0 300px; min-width: 0; }
