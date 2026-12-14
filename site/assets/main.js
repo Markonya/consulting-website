@@ -209,7 +209,7 @@
                      : 'Здравствуйте, Марьян! Хочу обсудить проект.'];
     if (topic) lines.push((isEN ? 'Topic: ' : 'Тема: ') + topic);
     lines.push(leadSource());
-    a.setAttribute('href', 'https://t.me/Mark0nya?text=' + encodeURIComponent(lines.join('\n')));
+    a.setAttribute('href', 'https://t.me/MarianKrotov?text=' + encodeURIComponent(lines.join('\n')));
     a.addEventListener('click', function () { reachGoal(GOALS.telegram); });
   });
 
@@ -250,7 +250,7 @@
       lines.push(t.formFooter);
       lines.push(leadSource());
 
-      var url = 'https://t.me/Mark0nya?text=' + encodeURIComponent(lines.join('\n'));
+      var url = 'https://t.me/MarianKrotov?text=' + encodeURIComponent(lines.join('\n'));
       reachGoal(GOALS.form);
       window.open(url, '_blank', 'noopener');
     });
