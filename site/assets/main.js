@@ -104,15 +104,42 @@
   }
 
   /* ------------------- Переключение языка ------------------------ */
-  // При переходе на другой язык сохраняем текущий раздел страницы:
-  // id секций в обеих версиях совпадают, поэтому якорь переносится как есть.
+  // Сохраняем относительную позицию прокрутки (в долях от высоты страницы),
+  // чтобы при переключении языка оставаться в том же месте, даже если длина текста отличается.
+  var LANG_SCROLL_KEY = 'mk-lang-scroll';
+  try {
+    var savedScroll = sessionStorage.getItem(LANG_SCROLL_KEY);
+    if (savedScroll) {
+      sessionStorage.removeItem(LANG_SCROLL_KEY);
+      var parsed = JSON.parse(savedScroll);
+      if (parsed && typeof parsed.r === 'number' && Date.now() - (parsed.ts || 0) < 10000) {
+        var restoreScroll = function () {
+          var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          window.scrollTo({ top: Math.round(parsed.r * maxY), behavior: 'auto' });
+        };
+        restoreScroll();
+        window.addEventListener('load', restoreScroll, { once: true });
+      }
+    }
+  } catch (e) {}
+
   var langLinks = document.querySelectorAll('[data-lang-link]');
-  if (langLinks.length && window.location.hash) {
-    Array.prototype.forEach.call(langLinks, function (a) {
+  Array.prototype.forEach.call(langLinks, function (a) {
+    if (window.location.hash) {
       var href = a.getAttribute('href');
       if (href && href.indexOf('#') === -1) a.setAttribute('href', href + window.location.hash);
+    }
+    a.addEventListener('click', function () {
+      if (a.getAttribute('aria-current') === 'true') return;
+      try {
+        var maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        sessionStorage.setItem(LANG_SCROLL_KEY, JSON.stringify({
+          r: Math.min(1, Math.max(0, window.scrollY / maxY)),
+          ts: Date.now()
+        }));
+      } catch (e) {}
     });
-  }
+  });
 
   // Подсветка активного раздела
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
