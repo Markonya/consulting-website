@@ -34,6 +34,43 @@
     .policy-note { padding: 16px 20px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); }
     @media (max-width: 640px) { .policy-wrap { padding-top:32px; } .policy-top { align-items:flex-start; flex-direction:column; } }
   </style>
+<!-- Google tag (gtag.js) + Consent Mode v2 -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('mk-cookie-consent'); } catch (e) {}
+    if (saved === 'granted' || saved === 'denied') {
+      gtag('consent', 'default', {
+        analytics_storage: saved,
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    } else {
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+        wait_for_update: 500
+      });
+      gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FSQR3NNT6B"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-FSQR3NNT6B');
+</script>
 </head>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -67,7 +104,7 @@
     <h2>Сервисы и доступ</h2>
     <p>Сообщение из формы попадает в Telegram. Telegram — самостоятельный оператор данных респондента: сообщение проходит через серверы мессенджера, и его обработка регулируется <a href="https://telegram.org/privacy">политикой конфиденциальности Telegram</a>. Оператор получает сообщение в своём аккаунте и отвечает в том же чате.</p>
     <p>Заявку можно отправить и письмом на <a href="mailto:krotovmarik@gmail.com">krotovmarik@gmail.com</a> — почта обрабатывается её провайдером на условиях его политики конфиденциальности. Второй способ — форма в <a href="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec" target="_blank" rel="noopener noreferrer">Яндекс Формах</a>: ответы приходят в таблицу, Яндекс выступает самостоятельным оператором данных респондента и обрабатывает их по <a href="https://yandex.ru/legal/forms_creators/ru/">условиям сервиса</a> и своей <a href="https://yandex.ru/legal/confidential/ru/?lang=ru">политике конфиденциальности</a>; для российских пользователей Яндекс указывает, что соответствующие базы данных находятся в России.</p>
-    <p>На страницах сайта установлен счётчик Яндекс Метрики (114174819): он собирает обезличенную статистику посещений и источников трафика, сессии записываются вебвизором. Счётчик использует cookie — их можно отключить в настройках браузера или блокировщиком; подробнее — в <a href="https://yandex.ru/legal/privacy/">политике Яндекса</a>.</p>
+    <p>На страницах сайта установлены счётчик Яндекс Метрики (114174819) и счётчик Google Analytics 4 (G-FSQR3NNT6B): они собирают обезличенную статистику посещений, событий и источников трафика (в Яндекс Метрике сессии также записываются вебвизором). Счётчики используют файлы cookie и аналогичные идентификаторы — для посетителей из ЕС/ЕЭЗ аналитика Google включается только после согласия в баннере, а также cookie можно отключить в настройках браузера или блокировщиком; подробнее — в <a href="https://yandex.ru/legal/privacy/">политике Яндекса</a> и <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">политике конфиденциальности Google</a>.</p>
     <p>Оператор может вручную перенести нужную заявку в CRM Битрикс24 для дальнейшей работы по обращению. Автоматической передачи между формой и CRM нет. Битрикс24 сообщает, что данные облачного сервиса хранятся в дата-центрах на территории России. Доступ к заявкам есть у оператора и лиц, которым он отдельно поручит обработку.</p>
 
     <h2>Срок хранения и удаление</h2>
@@ -77,9 +114,9 @@
     <p>Можно запросить сведения об обработке, исправление или удаление данных и отозвать согласие, написав на <a href="mailto:krotovmarik@gmail.com">krotovmarik@gmail.com</a>. Чтобы оператор нашёл заявку, укажите использованный контакт и примерную дату отправки.</p>
 
     <h2>Дата редакции</h2>
-    <p>6 декабря 2026 года.</p>
+    <p>14 декабря 2026 года.</p>
   </div>
 </main>
-<script src="../assets/main.js?v=20261207"></script>
+<script src="../assets/main.js?v=20261214"></script>
 </body>
 </html>

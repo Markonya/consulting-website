@@ -170,9 +170,9 @@
     Array.prototype.forEach.call(fills, function (el) { fillObs.observe(el); });
   }
 
-  /* ----------------------- Цели Метрики -------------------------- */
+  /* ----------------------- Цели Метрики и GA4 -------------------- */
   // Цели создаются в интерфейсе Метрики (Настройка → Цели → Создать цель),
-  // здесь — только отправка сигнала со счётчика 114174819.
+  // здесь — отправка сигнала со счётчика 114174819 и в Google Analytics 4.
   var GOALS = {
     form: 'form_submit',
     telegram: 'telegram_click',
@@ -185,6 +185,9 @@
     if (!name) return;
     try {
       if (typeof window.ym === 'function') window.ym(114174819, 'reachGoal', name);
+    } catch (e) {}
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name);
     } catch (e) {}
   }
 
@@ -266,3 +269,57 @@
   if (year) year.textContent = String(new Date().getFullYear());
 })();
 
+/* ------------------------ Плашка согласия на cookies ----------------------- */
+(function () {
+  var KEY = 'mk-cookie-consent';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+
+  var isEN = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
+  var bar = document.createElement('div');
+  bar.id = 'cookieConsentBanner';
+  bar.setAttribute('role', 'dialog');
+  bar.setAttribute('aria-live', 'polite');
+  bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:680px;margin:0 auto;padding:14px 18px;border:1px solid var(--border,#d8d4ca);border-radius:var(--radius,12px);background:var(--surface,#ffffff);color:var(--ink,#17191a);box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px;line-height:1.45;';
+
+  var text = document.createElement('div');
+  text.style.cssText = 'flex:1 1 320px;color:var(--ink-2,#4a4f52);';
+  text.innerHTML = isEN
+    ? 'We use analytics cookies (Yandex Metrica &amp; Google Analytics) to understand site traffic. <a href="/en/privacy/" style="color:var(--accent-ink,inherit);text-decoration:underline;">Privacy notice</a>'
+    : 'Мы используем аналитические cookies (Яндекс.Метрика и Google Analytics) для оценки посещаемости. <a href="/privacy/" style="color:var(--accent-ink,inherit);text-decoration:underline;">Подробнее</a>';
+
+  var actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;gap:8px;flex-shrink:0;';
+
+  function makeBtn(label, primary) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.style.cssText = primary
+      ? 'padding:8px 14px;border-radius:8px;border:1px solid var(--accent,#1f5c4e);background:var(--accent,#1f5c4e);color:#fff;cursor:pointer;font:inherit;font-weight:500;'
+      : 'padding:8px 14px;border-radius:8px;border:1px solid var(--border,#d8d4ca);background:transparent;color:var(--ink,#17191a);cursor:pointer;font:inherit;';
+    return b;
+  }
+
+  function choose(val) {
+    try { localStorage.setItem(KEY, val); } catch (e) {}
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: val });
+      }
+    } catch (e) {}
+    bar.remove();
+  }
+
+  var btnDecline = makeBtn(isEN ? 'Decline' : 'Отклонить', false);
+  var btnAccept = makeBtn(isEN ? 'Accept' : 'Принять', true);
+  btnDecline.addEventListener('click', function () { choose('denied'); });
+  btnAccept.addEventListener('click', function () { choose('granted'); });
+
+  actions.appendChild(btnDecline);
+  actions.appendChild(btnAccept);
+  bar.appendChild(text);
+  bar.appendChild(actions);
+
+  if (document.body) document.body.appendChild(bar);
+  else document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(bar); });
+})();

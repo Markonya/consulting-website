@@ -32,6 +32,43 @@
     .policy-note { padding: 16px 20px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); }
     @media (max-width: 640px) { .policy-wrap { padding-top:32px; } .policy-top { align-items:flex-start; flex-direction:column; } }
   </style>
+<!-- Google tag (gtag.js) + Consent Mode v2 -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('mk-cookie-consent'); } catch (e) {}
+    if (saved === 'granted' || saved === 'denied') {
+      gtag('consent', 'default', {
+        analytics_storage: saved,
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    } else {
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+        wait_for_update: 500
+      });
+      gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FSQR3NNT6B"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-FSQR3NNT6B');
+</script>
 </head>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -65,7 +102,7 @@
     <h2>Services and access</h2>
     <p>The message from the form goes to Telegram. Telegram is an independent personal-data operator: the message passes through the messenger's servers, and its processing is governed by the <a href="https://telegram.org/privacy">Telegram privacy policy</a>. The operator receives the message in the operator's own account and replies in the same chat.</p>
     <p>You may also send an inquiry by email to <a href="mailto:krotovmarik@gmail.com">krotovmarik@gmail.com</a> — mail is processed by its provider under the provider's privacy terms. A third option is the <a href="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec" target="_blank" rel="noopener noreferrer">Yandex Forms version</a>: responses arrive in a table, Yandex acts as an independent personal-data operator for respondent data and processes it under its <a href="https://yandex.ru/legal/forms_creators/ru/">service terms</a> and <a href="https://yandex.ru/legal/confidential/ru/?lang=ru">privacy policy</a>; for Russian users, Yandex states that the relevant databases are located in Russia.</p>
-    <p>The pages carry a Yandex Metrica counter (114174819): it collects anonymized visit and traffic-source statistics, and sessions are recorded by the webvisor. The counter uses cookies — they can be blocked in your browser settings or by an ad blocker; see the <a href="https://yandex.ru/legal/privacy/">Yandex policy</a> for details.</p>
+    <p>The pages carry a Yandex Metrica counter (114174819) and Google Analytics 4 (G-FSQR3NNT6B): they collect anonymized visit, event, and traffic-source statistics (in Yandex Metrica, sessions are also recorded by the webvisor). Both services use cookies and similar identifiers — for visitors from the EU/EEA, Google Analytics storage is enabled only after consent in the cookie banner, and cookies can also be blocked in browser settings or by an ad blocker; see the <a href="https://yandex.ru/legal/privacy/">Yandex policy</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> for details.</p>
     <p>The operator may manually transfer a relevant inquiry to Bitrix24 CRM to follow up. There is no automatic transfer between the form and the CRM. Bitrix24 states that its cloud service data is stored in data centers in Russia. The operator and any persons specifically authorized by the operator may access inquiries.</p>
 
     <h2>Retention and deletion</h2>
@@ -75,9 +112,9 @@
     <p>You may request information about processing, correction or deletion, and withdraw consent by emailing <a href="mailto:krotovmarik@gmail.com">krotovmarik@gmail.com</a>. Include the contact method used and the approximate submission date so the operator can find the inquiry.</p>
 
     <h2>Last updated</h2>
-    <p>6 December 2026.</p>
+    <p>14 December 2026.</p>
   </div>
 </main>
-<script src="../../assets/main.js?v=20261207"></script>
+<script src="../../assets/main.js?v=20261214"></script>
 </body>
 </html>
