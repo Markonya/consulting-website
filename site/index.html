@@ -209,6 +209,43 @@
 }
 </script>
 <meta name="google-site-verification" content="YXNe67KEt4wGHesaA0R5MAhz1iDiE32p07ZZ4GGuPa0" />
+<!-- Google tag (gtag.js) + Consent Mode v2 -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('mk-cookie-consent'); } catch (e) {}
+    if (saved === 'granted' || saved === 'denied') {
+      gtag('consent', 'default', {
+        analytics_storage: saved,
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    } else {
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],
+        wait_for_update: 500
+      });
+      gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FSQR3NNT6B"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-FSQR3NNT6B');
+</script>
 </head>
 <body data-page="main">
 <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -951,6 +988,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=20261213"></script>
+<script src="assets/main.js?v=20261214"></script>
 </body>
 </html>
