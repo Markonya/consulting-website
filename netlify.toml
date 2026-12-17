@@ -5,10 +5,66 @@
   command = "node build/decode-fonts.mjs"
   publish = "site"
 
-# Consolidate the explicit index URL with the canonical homepage.
+# Consolidate explicit index.html URLs with the canonical directory URL.
+# A splat cannot do this: Netlify ignores everything after * in a path,
+# so each page needs its own rule. force is required because the file exists.
 [[redirects]]
   from = "/index.html"
   to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/index.html"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/index.html"
+  to = "/articles/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/articles/index.html"
+  to = "/en/articles/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/index.html"
+  to = "/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/privacy/index.html"
+  to = "/en/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/project-management/index.html"
+  to = "/project-management/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/project-management/index.html"
+  to = "/en/project-management/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sample-report/index.html"
+  to = "/sample-report/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sample-report/en/index.html"
+  to = "/sample-report/en/"
   status = 301
   force = true
 
