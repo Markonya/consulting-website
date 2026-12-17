@@ -203,6 +203,7 @@
   var GOALS = {
     form: 'form_submit',
     telegram: 'telegram_click',
+    whatsapp: 'whatsapp_click',
     email: 'email_click',
     pdf: 'pdf_download',
     sample: 'sample_report_view'
@@ -218,12 +219,75 @@
     } catch (e) {}
   }
 
-  /* Источник заявки: из меток текущего URL. Без меток — обычный визит с сайта. */
+  /* UTM живут в адресе только на входной странице. Сохраняем их на время
+     визита и дописываем ко внутренним ссылкам, чтобы метки не пропадали
+     при переходе на другую страницу сайта. */
+  var UTM_KEY = 'mk-utm';
+  var UTM_NAMES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+  function readUtm(search) {
+    var params = new URLSearchParams(search || '');
+    var out = {};
+    UTM_NAMES.forEach(function (key) {
+      var value = params.get(key);
+      if (value) out[key] = value;
+    });
+    return out;
+  }
+
+  function storedUtm() {
+    var current = readUtm(window.location.search);
+    if (UTM_NAMES.some(function (key) { return current[key]; })) {
+      try { sessionStorage.setItem(UTM_KEY, JSON.stringify(current)); } catch (e) {}
+      return current;
+    }
+    try {
+      var saved = sessionStorage.getItem(UTM_KEY);
+      var parsed = saved ? JSON.parse(saved) : null;
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function hasUtm(params) {
+    return UTM_NAMES.some(function (key) { return params && params[key]; });
+  }
+
+  var visitUtm = storedUtm();
+
+  function decorateLink(a, params) {
+    if (!a || a.hasAttribute('download') || !hasUtm(params)) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+    var url;
+    try { url = new URL(href, window.location.href); } catch (e) { return; }
+    if (url.origin !== window.location.origin) return;
+    UTM_NAMES.forEach(function (key) {
+      if (params[key] && !url.searchParams.get(key)) url.searchParams.set(key, params[key]);
+    });
+    a.setAttribute('href', url.pathname + url.search + url.hash);
+  }
+
+  function decorateInternalLinks(params) {
+    if (!hasUtm(params)) return;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      decorateLink(a, params);
+    });
+  }
+
+  decorateInternalLinks(visitUtm);
+  document.addEventListener('click', function (e) {
+    var node = e.target;
+    var a = node && node.closest ? node.closest('a[href]') : null;
+    decorateLink(a, visitUtm);
+  }, true);
+
+  /* Источник заявки: метки этой страницы или сохранённые с входной. */
   function leadSource() {
-    var p = new URLSearchParams(window.location.search);
-    var src = p.get('utm_source');
-    var cmp = p.get('utm_campaign');
-    var ctr = p.get('utm_content');
+    var src = visitUtm.utm_source;
+    var cmp = visitUtm.utm_campaign;
+    var ctr = visitUtm.utm_content;
     var parts = [src, cmp, ctr].filter(Boolean);
     if (!parts.length) return isEN ? 'Source: website' : 'Источник: сайт';
     return (isEN ? 'Source: ' : 'Источник: ') + parts.join(' / ');
@@ -238,6 +302,18 @@
     lines.push(leadSource());
     a.setAttribute('href', 'https://t.me/MarianKrotov?text=' + encodeURIComponent(lines.join('\n')));
     a.addEventListener('click', function () { reachGoal(GOALS.telegram); });
+  });
+
+  /* WhatsApp: тот же текст, что у Telegram, и отдельная цель. */
+  Array.prototype.slice.call(document.querySelectorAll('a.wa-link')).forEach(function (a) {
+    var topic = a.getAttribute('data-wa') || '';
+    var lines = [isEN ? 'Hello, Marian! I would like to discuss a project.'
+                     : 'Здравствуйте, Марьян! Хочу обсудить проект.'];
+    if (topic) lines.push((isEN ? 'Topic: ' : 'Тема: ') + topic);
+    lines.push(leadSource());
+    var waNumber = isEN ? '905825534054' : '79219310683';
+    a.setAttribute('href', 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(lines.join('\n')));
+    a.addEventListener('click', function () { reachGoal(GOALS.whatsapp); });
   });
 
   /* ------------------------ Скачивание PDF ----------------------- */
