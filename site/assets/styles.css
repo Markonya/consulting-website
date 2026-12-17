@@ -199,6 +199,8 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .nav a:hover { color: var(--ink); }
 .nav a:hover::after { width: 100%; }
+.nav a[aria-current="page"] { color: var(--accent); }
+.nav a[aria-current="page"]::after { width: 100%; }
 
 .header-actions { display: flex; align-items: center; gap: 10px; flex: none; margin-left: auto; }
 
