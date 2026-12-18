@@ -1084,6 +1084,20 @@ button, input, textarea { font: inherit; color: inherit; }
 .article-card > p:not(.article-meta) { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
 .article-link { margin-top: auto; padding-top: 20px; color: var(--accent); font-size: 13.5px; font-weight: 700; }
 
+.case-panel {
+  margin-top: 28px;
+  padding: 28px 30px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.case-panel h3 { margin: 8px 0 14px; font-size: 28px; line-height: 1.2; }
+.case-panel p { margin: 0 0 12px; color: var(--ink-2); }
+.case-panel ul { margin: 0 0 14px; padding-left: 1.15em; color: var(--ink-2); }
+.case-panel li { margin: 6px 0; }
+.portfolio-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 4px 0 0; }
+.portfolio-links a { color: var(--accent); font-weight: 700; }
+
 /* ---------------------------------- Contact -------------------------------- */
 .contact-grid {
   display: grid;
@@ -1281,6 +1295,8 @@ button, input, textarea { font: inherit; color: inherit; }
   .footer-nav { justify-content: flex-start; gap: 16px; }
   .contact-form { padding: 24px 20px; }
   .price-card { padding: 26px 22px; }
+  .case-panel { padding: 22px 18px 18px; }
+  .case-panel h3 { font-size: 22px; }
 }
 
 @media (max-width: 520px) {
