@@ -14,8 +14,9 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-User-agent: YandexBot
+User-agent: Yandex
 Allow: /
+Host: mariankrotov.com
 
 User-agent: *
 Allow: /
