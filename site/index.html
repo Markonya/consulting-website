@@ -29,7 +29,7 @@
 <meta name="twitter:image:alt" content="Марьян Кротов — независимый аудит жилых девелоперских проектов">
 <link rel="stylesheet" href="assets/fonts.css?v=20261207">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/SourceSerif4-normal.woff2?v=20261207">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Manrope-normal.woff2?v=20261207"><link rel="stylesheet" href="assets/styles.css?v=20261226">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Manrope-normal.woff2?v=20261207"><link rel="stylesheet" href="assets/styles.css?v=20261227">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f5e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f7f5f0' text-anchor='middle'%3EМК%3C/text%3E%3C/svg%3E">
@@ -1009,9 +1009,23 @@
       <div class="contact-form reveal ym-hide-content" style="--d:.08s">
         <p class="mono-label">Заявка с сайта</p>
         <h3>Коротко расскажите о проекте</h3>
-        <script src="https://forms.yandex.ru/_static/embed.js"></script>
-        <iframe class="yandex-form" title="Заявка на консультацию" src="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec/?iframe=1" name="ya-form-6afe0e089029027820c3f6ec"></iframe>
-        <p class="form-note">Заявка сохраняется в Яндекс Формах, даже если вы не открываете мессенджер. Telegram, WhatsApp и почта рядом остаются прямыми каналами. Документы для первого разговора не нужны. · <a href="/privacy/">Политика обработки персональных данных</a></p>
+        <form id="leadForm" novalidate>
+          <div class="form-row">
+            <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
+            <label class="field"><span>Компания и роль</span><input type="text" name="company" autocomplete="organization" placeholder="Девелопер или инвестор"></label>
+          </div>
+          <label class="field"><span>О проекте</span><textarea name="message" rows="4" placeholder="Стадия, что отклоняется от плана, какое решение впереди"></textarea></label>
+          <label class="field"><span>Связь</span><input type="text" name="contact" autocomplete="email" placeholder="Telegram, WhatsApp или e-mail"></label>
+          <label class="field field-hp" aria-hidden="true"><span>Сайт</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="field-check">
+            <input type="checkbox" name="consent" id="leadConsent" aria-describedby="leadError">
+            <span>Согласен на обработку персональных данных — <a href="/privacy/">политика обработки персональных данных</a>.</span>
+          </label>
+          <p class="field-error" id="leadError" role="alert">Укажите имя, контакт и согласие на обработку персональных данных.</p>
+          <button class="btn btn-primary btn-block" type="submit">Отправить заявку</button>
+          <p class="form-status" id="leadStatus" hidden></p>
+          <p class="form-note">Заявка сохраняется в Яндекс Формах, даже если вы не открываете мессенджер. Telegram, WhatsApp и почта рядом остаются прямыми каналами. Документы для первого разговора не нужны. · <a href="/privacy/">Политика обработки персональных данных</a></p>
+        </form>
       </div>
     </div>
   </div>
@@ -1040,6 +1054,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=20261226"></script>
+<script src="assets/main.js?v=20261229"></script>
 </body>
 </html>
