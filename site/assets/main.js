@@ -277,6 +277,20 @@
   }
 
   decorateInternalLinks(visitUtm);
+
+  /* Яндекс Форма — основная заявка. Метки визита дописываются в адрес
+     встроенной формы: в ответах они появятся, когда в форме будут скрытые
+     поля с этими именами. */
+  var YANDEX_FORM_ID = '6afe0e089029027820c3f6ec';
+  Array.prototype.forEach.call(document.querySelectorAll('iframe.yandex-form'), function (frame) {
+    var url = new URL('https://forms.yandex.ru/u/' + YANDEX_FORM_ID + '/');
+    url.searchParams.set('iframe', '1');
+    url.searchParams.set('theme', currentTheme() === 'dark' ? 'dark' : 'light');
+    UTM_NAMES.forEach(function (key) {
+      if (visitUtm[key]) url.searchParams.set(key, visitUtm[key]);
+    });
+    frame.setAttribute('src', url.href);
+  });
   document.addEventListener('click', function (e) {
     var node = e.target;
     var a = node && node.closest ? node.closest('a[href]') : null;
