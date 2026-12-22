@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница не найдена — Марьян Кротов</title>
+<meta name="description" content="Такой страницы на сайте нет. Page not found.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="canonical" href="https://mariankrotov.com/404.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261207">
+<link rel="stylesheet" href="/assets/styles.css?v=20261225">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('mk-theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', saved || sys);
+  } catch(e){}
+})();
+</script>
+<style>
+  .not-found { padding: 96px 0 120px; }
+  .not-found h1 { margin: 12px 0 16px; }
+  .not-found p { max-width: 42rem; color: var(--ink-2); }
+  .not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main class="not-found">
+  <div class="container">
+    <p class="mono-label">404</p>
+    <h1>Страница не найдена</h1>
+    <p>Такой страницы на сайте нет. Можно вернуться на главную или открыть английскую версию.</p>
+    <p lang="en">This page does not exist. You can return to the homepage or open the English version.</p>
+    <div class="not-found-actions">
+      <a class="btn btn-primary" href="/">На главную</a>
+      <a class="btn btn-ghost" href="/en/" lang="en">English homepage</a>
+      <a class="btn btn-ghost" href="/sample-report/">Образец заключения</a>
+    </div>
+  </div>
+</main>
+<script src="/assets/main.js?v=20261225"></script>
+</body>
+</html>

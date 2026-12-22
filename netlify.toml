@@ -33,6 +33,66 @@
   force = true
 
 [[redirects]]
+  from = "/articles/sem-proverok-do-vlozheniy/index.html"
+  to = "/articles/sem-proverok-do-vlozheniy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/5-priznakov-deficita/index.html"
+  to = "/articles/5-priznakov-deficita/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/gde-utekaet-byudzhet/index.html"
+  to = "/articles/gde-utekaet-byudzhet/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/ezhenedelnyy-kontrol-podryadchikov/index.html"
+  to = "/articles/ezhenedelnyy-kontrol-podryadchikov/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/podpis-pod-dogovorom/index.html"
+  to = "/articles/podpis-pod-dogovorom/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/articles/seven-checks-before-investing/index.html"
+  to = "/en/articles/seven-checks-before-investing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/articles/five-signs-of-deficit/index.html"
+  to = "/en/articles/five-signs-of-deficit/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/articles/where-the-budget-leaks/index.html"
+  to = "/en/articles/where-the-budget-leaks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/articles/weekly-contractor-control/index.html"
+  to = "/en/articles/weekly-contractor-control/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/articles/signing-the-contractor-contract/index.html"
+  to = "/en/articles/signing-the-contractor-contract/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/privacy/index.html"
   to = "/privacy/"
   status = 301

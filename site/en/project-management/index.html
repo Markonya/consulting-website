@@ -29,7 +29,9 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=20261207">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/SourceSerif4-normal.woff2?v=20261207">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/Manrope-normal.woff2?v=20261207">
-<link rel="stylesheet" href="/assets/styles.css?v=20261214">
+<link rel="stylesheet" href="/assets/styles.css?v=20261225">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f5e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f7f5f0' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
 <script>
 (function(){
@@ -266,25 +268,11 @@
         <span class="mono-label">Candidate card</span>
         <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to a role</span>
       </div>
-      <div class="card-portrait" aria-hidden="true">
-        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
-          <g fill="none" stroke="currentColor" stroke-width="1">
-            <rect x="24" y="26" width="272" height="148" rx="4"/>
-            <rect x="44" y="46" width="104" height="68"/>
-            <rect x="160" y="46" width="56" height="68"/>
-            <rect x="228" y="46" width="48" height="38"/>
-            <rect x="228" y="94" width="48" height="20"/>
-            <path d="M44 126h232M44 138h232M44 150h232"/>
-            <path d="M44 114h56v40H44zM108 114h32v40h-32zM148 114h48v40h-48zM204 114h72v40h-72z"/>
-            <circle cx="96" cy="80" r="18"/>
-            <path d="M60 80h72M96 62v36"/>
-          </g>
-          <g fill="currentColor" opacity=".9">
-            <rect x="44" y="150" width="72" height="4" rx="2"/>
-            <rect x="124" y="150" width="46" height="4" rx="2" opacity=".6"/>
-            <rect x="178" y="150" width="98" height="4" rx="2" opacity=".3"/>
-          </g>
-        </svg>
+      <div class="card-portrait">
+        <picture>
+          <source srcset="/assets/marian-krotov.webp" type="image/webp">
+          <img src="/assets/marian-krotov.jpg" width="500" height="462" alt="Marian Krotov">
+        </picture>
       </div>
       <dl class="card-facts">
         <div><dt>Experience in project management</dt><dd>19 years</dd></div>
@@ -569,7 +557,7 @@
       <article class="scope-item reveal">
         <span class="scope-num mono-label">01</span>
         <h3>Remote</h3>
-        <p>I work remotely from Türkiye for companies anywhere in the world. Open to a permanent position or a contract — including international employers, nearshore and project-based forms billed hourly or for a defined period.</p>
+        <p>I work remotely from Alanya, Türkiye for companies anywhere in the world. Open to a permanent position or a contract — including international employers, nearshore and project-based forms billed hourly or for a defined period.</p>
       </article>
       <article class="scope-item reveal" style="--d:.05s">
         <span class="scope-num mono-label">02</span>
@@ -594,7 +582,7 @@
       <article class="scope-item is-wide reveal" style="--d:.25s">
         <span class="scope-num mono-label">06</span>
         <h3>Ready to relocate</h3>
-        <p>I am currently based in Türkiye (UTC+3) and ready to relocate for a strong position. Visa sponsorship is welcome: if the company can cover it, relocation adds no further risk on your side.</p>
+        <p>I am currently based in Alanya, Türkiye (UTC+3) and ready to relocate for a strong position. Visa sponsorship is welcome: if the company can cover it, relocation adds no further risk on your side.</p>
       </article>
     </div>
   </div>
@@ -717,7 +705,7 @@
     <div class="section-head">
       <p class="section-index mono-label">09 — Contact</p>
       <h2 id="contact-title" class="reveal">Open to a Project Manager / Program Manager / PMO role — write to me directly</h2>
-      <p class="section-lead reveal">If you have a capital project, a program or a construction site and need an owner of schedule, budget and risk — write to me directly. International employers welcome, fully remote, UTC+3. I am currently based in Türkiye and ready to relocate for a strong position — visa sponsorship is welcome. I reply within 24 hours.</p>
+      <p class="section-lead reveal">If you have a capital project, a program or a construction site and need an owner of schedule, budget and risk — write to me directly. International employers welcome, fully remote, UTC+3. I am currently based in Alanya, Türkiye and ready to relocate for a strong position — visa sponsorship is welcome. I reply within 24 hours.</p>
     </div>
 
     <div class="contact-grid">
@@ -778,11 +766,14 @@
           <label class="field"><span>Best way to reach me</span><input type="text" name="contact" autocomplete="email" placeholder="Telegram, WhatsApp or e-mail"></label>
           <label class="field-check">
             <input type="checkbox" name="consent" id="pmConsent" aria-describedby="pmError">
-            <span>I agree to the processing of personal data — <a href="/en/privacy/">privacy notice</a>. No data is sent to a server: the form collects the text and opens Telegram.</span>
+            <span>I agree to the processing of personal data — <a href="/en/privacy/">privacy notice</a>. No data is sent to a server: the form collects the text and opens Telegram or WhatsApp.</span>
           </label>
           <p class="field-error" id="pmError" role="alert">Please tick the personal-data consent box — the application cannot be sent without it.</p>
-          <button class="btn btn-primary btn-block" type="submit">Send the application via Telegram</button>
-          <p class="form-note">The form opens Telegram with the text ready to send — one tap. · <a href="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec" target="_blank" rel="noopener noreferrer">Yandex Forms version</a> · <a href="/en/privacy/">Privacy notice</a></p>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-block" type="submit" name="channel" value="telegram">Send the application via Telegram</button>
+            <button class="btn btn-ghost btn-block" type="submit" name="channel" value="whatsapp">Send the application via WhatsApp</button>
+          </div>
+          <p class="form-note">The form opens Telegram or WhatsApp with the text ready to send — one tap. WhatsApp: +90 582 553 40 54. · <a href="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec" target="_blank" rel="noopener noreferrer">Yandex Forms version</a> · <a href="/en/privacy/">Privacy notice</a></p>
         </form>
       </div>
     </div>
@@ -807,12 +798,12 @@
       <a href="/en/privacy/">Privacy</a>
     </nav>
     <p class="footer-legal">
-      © <span id="year">2026</span> Marian Krotov. Türkiye · Remote · UTC+3.
+      © <span id="year">2026</span> Marian Krotov. Alanya, Türkiye · Remote · UTC+3.
     </p>
   </div>
 </footer>
 
-<script src="/assets/main.js?v=20261220"></script>
+<script src="/assets/main.js?v=20261225"></script>
 <script>
 /* Application form for the role: collects the text and opens Telegram.
    The main audit request form runs on assets/main.js (id=leadForm);
@@ -844,7 +835,12 @@
     if (message) lines.push('About the role and the work: ' + message);
     if (contact) lines.push('Best way to reach me: ' + contact);
     lines.push('— Sent from the Program Management page');
-    window.open('https://t.me/MarianKrotov?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    var channel = (e.submitter && e.submitter.getAttribute('value')) || 'telegram';
+    var text = encodeURIComponent(lines.join('\n'));
+    var url = channel === 'whatsapp'
+      ? 'https://wa.me/905825534054?text=' + text
+      : 'https://t.me/MarianKrotov?text=' + text;
+    window.open(url, '_blank', 'noopener');
   });
 })();
 </script>
