@@ -535,7 +535,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .section-head { margin-bottom: 48px; max-width: 860px; }
 .section-index { margin: 0 0 14px; color: var(--accent); }
-.section-head h2 { font-size: clamp(1.75rem, 3vw, 2.55rem); }
+.section-head h1, .section-head h2 { font-size: clamp(1.75rem, 3vw, 2.55rem); }
 .section-lead {
   margin-top: 16px;
   font-size: 17px;
@@ -1114,7 +1114,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .article-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 .article-meta { margin: 0 0 12px; color: var(--accent); }
-.article-card h3 { font-size: 20px; line-height: 1.2; margin: 0 0 12px; }
+.article-card h2 { font-size: 20px; line-height: 1.2; margin: 0 0 12px; }
 .article-card > p:not(.article-meta) { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
 .article-link { margin-top: auto; padding-top: 20px; color: var(--accent); font-size: 13.5px; font-weight: 700; }
 
