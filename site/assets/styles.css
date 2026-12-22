@@ -892,6 +892,40 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .price-card .check-list { margin-bottom: 28px; }
 .price-card .btn { margin-top: auto; }
+.price small {
+  font-size: .42em;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  margin-left: 6px;
+  letter-spacing: .02em;
+  font-weight: 500;
+}
+.price-pay {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: -6px 0 18px;
+}
+.screen-card {
+  margin-bottom: 26px;
+}
+.screen-card .price-note { margin-bottom: 12px; padding-bottom: 0; border-bottom: 0; }
+.screen-card .btn { margin-top: 4px; }
+.pay-block {
+  margin-top: 28px;
+  padding: 28px 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.pay-block h3 { font-size: 20px; margin-bottom: 12px; }
+.pay-block p {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+.pay-block p:last-child { margin-bottom: 0; }
 
 .terms-grid {
   display: grid;
@@ -1295,6 +1329,7 @@ button, input, textarea { font: inherit; color: inherit; }
   .footer-nav { justify-content: flex-start; gap: 16px; }
   .contact-form { padding: 24px 20px; }
   .price-card { padding: 26px 22px; }
+  .pay-block { padding: 22px 18px; }
   .case-panel { padding: 22px 18px 18px; }
   .case-panel h3 { font-size: 22px; }
 }
