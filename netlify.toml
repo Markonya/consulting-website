@@ -93,6 +93,18 @@
   force = true
 
 [[redirects]]
+  from = "/articles/linkedin/index.html"
+  to = "/articles/linkedin/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/articles/linkedin/index.html"
+  to = "/en/articles/linkedin/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/privacy/index.html"
   to = "/privacy/"
   status = 301
