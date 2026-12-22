@@ -1186,6 +1186,13 @@ button, input, textarea { font: inherit; color: inherit; }
   box-shadow: var(--shadow-sm);
 }
 .contact-form h3 { font-size: 23px; margin: 12px 0 22px; }
+.yandex-form {
+  display: block;
+  width: 100%;
+  min-height: 640px;
+  border: 0;
+  background: transparent;
+}
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field { display: block; margin-bottom: 15px; }
 .field > span {

@@ -29,7 +29,7 @@
 <meta name="twitter:image:alt" content="Марьян Кротов — независимый аудит жилых девелоперских проектов">
 <link rel="stylesheet" href="assets/fonts.css?v=20261207">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/SourceSerif4-normal.woff2?v=20261207">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Manrope-normal.woff2?v=20261207"><link rel="stylesheet" href="assets/styles.css?v=20261225">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Manrope-normal.woff2?v=20261207"><link rel="stylesheet" href="assets/styles.css?v=20261226">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f5e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f7f5f0' text-anchor='middle'%3EМК%3C/text%3E%3C/svg%3E">
@@ -534,11 +534,12 @@
       <p>Роль — директор проекта на стороне заказчика. Первая очередь уже строилась, комплект документов был неполным: рабочая документация несколько месяцев не проверялась, следующие тендеры не были запущены, по воде и электричеству не было актуальных точек подключения. Задача была удержать стоимость и довести очередь до ввода.</p>
       <ul>
         <li>Проведены тендеры, договоры, дополнительные соглашения и остаток обязательств сведены с прогнозом стоимости.</li>
-        <li>Социальные объекты перепроектированы до нормативной площади и согласованы с городом.</li>
+        <li>Социальные объекты перепроектированы до нормативной площади на одного ребёнка и согласованы с городом: площадь детского сада уменьшена примерно на 14%, школы — примерно на 19%.</li>
         <li>Изменены фасад, благоустройство, отделка и часть инженерных решений, в том числе технология ливневых очистных сооружений.</li>
         <li>Получены условия подключения и построены наружные сети, без которых очередь нельзя было ввести.</li>
       </ul>
       <p>Первая очередь получила разрешение на ввод, бюджет удержан. Это опыт управления проектом, а не заключение по клиентскому аудиту.</p>
+      <p>Отдельно от первой очереди, на 3-м и 5-м этапах, несущая схема изменена со стен на пилоны и колонны. Коэффициент бетоноёмкости снижен с 0,65 до 0,55 в подземной части и до 0,51 в надземной — примерно на 15% и 22%.</p>
       <p class="portfolio-links"><a href="/assets/portfolio-krotov-ru.pdf">Портфолио проектов (PDF)</a></p>
     </article>
   </div>
@@ -1008,21 +1009,9 @@
       <div class="contact-form reveal ym-hide-content" style="--d:.08s">
         <p class="mono-label">Заявка с сайта</p>
         <h3>Коротко расскажите о проекте</h3>
-        <form id="leadForm" novalidate>
-          <div class="form-row">
-            <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
-            <label class="field"><span>Компания и роль</span><input type="text" name="company" autocomplete="organization" placeholder="Девелопер, инвестор, руководитель проекта"></label>
-          </div>
-          <label class="field"><span>О проекте</span><textarea name="message" rows="4" placeholder="Стадия, что отклоняется от плана, какое решение впереди"></textarea></label>
-          <label class="field"><span>Связь</span><input type="text" name="contact" autocomplete="email" placeholder="Telegram, WhatsApp или e-mail"></label>
-          <label class="field-check">
-            <input type="checkbox" name="consent" id="leadConsent" aria-describedby="leadError">
-            <span>Согласен на обработку персональных данных — <a href="/privacy/">политика обработки персональных данных</a>. Данные не уходят на сервер сайта: форма собирает текст и открывает Telegram.</span>
-          </label>
-          <p class="field-error" id="leadError" role="alert">Отметьте согласие на обработку персональных данных — без него заявку отправить нельзя.</p>
-          <button class="btn btn-primary btn-block" type="submit">Отправить заявку в Telegram</button>
-          <p class="form-note">Форма откроется в Telegram с готовым текстом — отправьте его одним нажатием. Документы для разговора не нужны. · <a href="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec" target="_blank" rel="noopener noreferrer">Форма в Яндекс Формах</a> · <a href="/privacy/">Политика обработки персональных данных</a></p>
-        </form>
+        <script src="https://forms.yandex.ru/_static/embed.js"></script>
+        <iframe class="yandex-form" title="Заявка на консультацию" src="https://forms.yandex.ru/u/6afe0e089029027820c3f6ec/?iframe=1" name="ya-form-6afe0e089029027820c3f6ec"></iframe>
+        <p class="form-note">Заявка сохраняется в Яндекс Формах, даже если вы не открываете мессенджер. Telegram, WhatsApp и почта рядом остаются прямыми каналами. Документы для первого разговора не нужны. · <a href="/privacy/">Политика обработки персональных данных</a></p>
       </div>
     </div>
   </div>
@@ -1051,6 +1040,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=20261225"></script>
+<script src="assets/main.js?v=20261226"></script>
 </body>
 </html>
