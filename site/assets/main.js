@@ -353,8 +353,18 @@
       lines.push(t.formFooter);
       lines.push(leadSource());
 
-      var url = 'https://t.me/MarianKrotov?text=' + encodeURIComponent(lines.join('\n'));
-      reachGoal(GOALS.form);
+      var channel = (e.submitter && e.submitter.getAttribute('value')) || 'telegram';
+      var text = encodeURIComponent(lines.join('\n'));
+      var url;
+      if (channel === 'whatsapp') {
+        var waNumber = isEN ? '905825534054' : '79219310683';
+        url = 'https://wa.me/' + waNumber + '?text=' + text;
+        reachGoal(GOALS.form);
+        reachGoal(GOALS.whatsapp);
+      } else {
+        url = 'https://t.me/MarianKrotov?text=' + text;
+        reachGoal(GOALS.form);
+      }
       window.open(url, '_blank', 'noopener');
     });
   }

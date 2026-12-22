@@ -497,10 +497,20 @@ button, input, textarea { font: inherit; color: inherit; }
 .card-portrait {
   border-radius: 10px;
   overflow: hidden;
-  background: var(--accent-soft);
+  background: #f3f1eb;
   color: var(--accent);
-  height: 168px;
+  height: 248px;
   margin-bottom: 6px;
+}
+.card-portrait picture,
+.card-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.card-portrait img {
+  object-fit: cover;
+  object-position: center 12%;
 }
 .card-portrait svg { width: 100%; height: 100%; opacity: .55; }
 
@@ -1204,6 +1214,8 @@ button, input, textarea { font: inherit; color: inherit; }
   background: var(--surface);
 }
 .contact-form .btn { margin-top: 6px; }
+.form-actions { display: grid; gap: 8px; margin-top: 6px; }
+.form-actions .btn { margin-top: 0; }
 .form-note {
   margin: 14px 0 0;
   font-size: 12px;
