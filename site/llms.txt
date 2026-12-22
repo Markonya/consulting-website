@@ -14,13 +14,15 @@
 
 - [Главная, русский](https://mariankrotov.com/): услуга, метод, стоимость, опыт и контакты
 - [Home, English](https://mariankrotov.com/en/): the same offer in English
-- [Статьи](https://mariankrotov.com/articles/): публикации о девелопменте, CAPEX и управлении проектами
+- [Статьи](https://mariankrotov.com/articles/): разборы на сайте и ссылки на статьи в журналах CEOWORLD, IJRCMS и «Экономика и бизнес»
+- [Публикации в LinkedIn](https://mariankrotov.com/articles/linkedin/): исходные посты в LinkedIn
 - [Семь проверок до вложений](https://mariankrotov.com/articles/sem-proverok-do-vlozheniy/)
 - [5 признаков дефицита](https://mariankrotov.com/articles/5-priznakov-deficita/)
 - [Где утекает бюджет](https://mariankrotov.com/articles/gde-utekaet-byudzhet/)
 - [Еженедельный контроль подрядчиков](https://mariankrotov.com/articles/ezhenedelnyy-kontrol-podryadchikov/)
 - [Подпись под договором](https://mariankrotov.com/articles/podpis-pod-dogovorom/)
-- [Articles](https://mariankrotov.com/en/articles/): the same publications in English
+- [Articles](https://mariankrotov.com/en/articles/): on-site notes and links to the CEOWORLD, IJRCMS and Economy and Business papers
+- [LinkedIn publications](https://mariankrotov.com/en/articles/linkedin/): the original LinkedIn posts
 - [Seven checks before investing](https://mariankrotov.com/en/articles/seven-checks-before-investing/)
 - [Five signs of deficit](https://mariankrotov.com/en/articles/five-signs-of-deficit/)
 - [Where the budget leaks](https://mariankrotov.com/en/articles/where-the-budget-leaks/)

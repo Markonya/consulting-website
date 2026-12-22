@@ -1125,8 +1125,11 @@ button, input, textarea { font: inherit; color: inherit; }
 .article-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 .article-meta { margin: 0 0 12px; color: var(--accent); }
 .article-card h2 { font-size: 20px; line-height: 1.2; margin: 0 0 12px; }
-.article-card > p:not(.article-meta) { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.article-card > p:not(.article-meta) { margin: 0 0 20px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
 .article-link { margin-top: auto; padding-top: 20px; color: var(--accent); font-size: 13.5px; font-weight: 700; }
+.article-card .btn { margin-top: auto; }
+.article-more { margin: 28px 0 0; }
+.article-more a { color: var(--accent); font-weight: 700; }
 
 .case-panel {
   margin-top: 28px;
