@@ -278,19 +278,6 @@
 
   decorateInternalLinks(visitUtm);
 
-  /* Яндекс Форма — основная заявка. Метки визита дописываются в адрес
-     встроенной формы: в ответах они появятся, когда в форме будут скрытые
-     поля с этими именами. */
-  var YANDEX_FORM_ID = '6afe0e089029027820c3f6ec';
-  Array.prototype.forEach.call(document.querySelectorAll('iframe.yandex-form'), function (frame) {
-    var url = new URL('https://forms.yandex.ru/u/' + YANDEX_FORM_ID + '/');
-    url.searchParams.set('iframe', '1');
-    url.searchParams.set('theme', currentTheme() === 'dark' ? 'dark' : 'light');
-    UTM_NAMES.forEach(function (key) {
-      if (visitUtm[key]) url.searchParams.set(key, visitUtm[key]);
-    });
-    frame.setAttribute('src', url.href);
-  });
   document.addEventListener('click', function (e) {
     var node = e.target;
     var a = node && node.closest ? node.closest('a[href]') : null;
@@ -335,7 +322,7 @@
     a.addEventListener('click', function () { reachGoal(GOALS.pdf); });
   });
 
-  /* --------------------- Форма заявки → Telegram ---------------- */
+  /* --------------------- Форма заявки → Яндекс Формы ---------------- */
   var form = document.getElementById('leadForm');
 
   if (form) {
@@ -343,43 +330,66 @@
       e.preventDefault();
       var consent = form.querySelector('input[name="consent"]');
       var error = document.getElementById('leadError');
-      if (consent && !consent.checked) {
+      var status = document.getElementById('leadStatus');
+      var data = new FormData(form);
+      var name = (data.get('name') || '').toString().trim();
+      var contact = (data.get('contact') || '').toString().trim();
+      if (!name || !contact || !consent || !consent.checked) {
         if (error) error.classList.add('is-visible');
-        if (consent) consent.setAttribute('aria-invalid', 'true');
-        if (consent.focus) consent.focus();
+        if (consent && !consent.checked) {
+          consent.setAttribute('aria-invalid', 'true');
+          if (consent.focus) consent.focus();
+        }
         return;
       }
       if (error) error.classList.remove('is-visible');
       if (consent) consent.removeAttribute('aria-invalid');
-      var data = new FormData(form);
-      var name = (data.get('name') || '').toString().trim();
-      var company = (data.get('company') || '').toString().trim();
-      var message = (data.get('message') || '').toString().trim();
-      var contact = (data.get('contact') || '').toString().trim();
-
-      var lines = [
-        t.formGreeting
-      ];
-      if (name) lines.push(t.formName + name);
-      if (company) lines.push(t.formCompany + company);
-      if (message) lines.push(t.formMessage + message);
-      if (contact) lines.push(t.formContact + contact);
-      lines.push(t.formFooter);
-      lines.push(leadSource());
-
-      var channel = (e.submitter && e.submitter.getAttribute('value')) || 'telegram';
-      var text = encodeURIComponent(lines.join('\n'));
-      var url;
-      if (channel === 'whatsapp') {
-        var waNumber = isEN ? '905825534054' : '79219310683';
-        url = 'https://wa.me/' + waNumber + '?text=' + text;
-        reachGoal(GOALS.form);
-        reachGoal(GOALS.whatsapp);
-      } else {
-        url = 'https://t.me/MarianKrotov?text=' + text;
-        reachGoal(GOALS.form);
+      var button = form.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      if (status) {
+        status.hidden = true;
+        status.classList.remove('is-error');
       }
-      window.open(url, '_blank', 'noopener');
+      fetch('/.netlify/functions/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          company: (data.get('company') || '').toString().trim(),
+          message: (data.get('message') || '').toString().trim(),
+          contact: contact,
+          website: (data.get('website') || '').toString().trim(),
+          consent: true,
+          source: leadSource(),
+          utm: visitUtm
+        })
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (body) {
+          return { ok: response.ok && body && body.ok, message: body && body.message };
+        });
+      }).then(function (result) {
+        if (!result.ok) throw new Error(result.message || 'submit');
+        reachGoal(GOALS.form);
+        form.reset();
+        if (status) {
+          status.hidden = false;
+          status.textContent = isEN
+            ? 'The inquiry is saved. I will reply using the contact you left.'
+            : 'Заявка сохранена. Отвечу по контакту, который вы указали.';
+        }
+      }).catch(function (err) {
+        if (status) {
+          status.hidden = false;
+          status.classList.add('is-error');
+          status.textContent = err && err.message && err.message !== 'submit'
+            ? err.message
+            : (isEN
+              ? 'The inquiry was not sent. Write on Telegram, WhatsApp or by email.'
+              : 'Заявку не удалось отправить. Напишите в Telegram, WhatsApp или на почту.');
+        }
+      }).then(function () {
+        if (button) button.disabled = false;
+      });
     });
   }
 

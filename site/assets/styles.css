@@ -1148,8 +1148,8 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------------------------------- Contact -------------------------------- */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-  gap: 56px;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.45fr);
+  gap: 36px;
   align-items: start;
 }
 .contact-channels { display: grid; gap: 10px; }
@@ -1186,13 +1186,20 @@ button, input, textarea { font: inherit; color: inherit; }
   box-shadow: var(--shadow-sm);
 }
 .contact-form h3 { font-size: 23px; margin: 12px 0 22px; }
-.yandex-form {
-  display: block;
-  width: 100%;
-  min-height: 640px;
-  border: 0;
-  background: transparent;
+.field-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
+.form-status {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.form-status.is-error { color: #9b3a2f; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field { display: block; margin-bottom: 15px; }
 .field > span {
