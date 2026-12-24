@@ -154,18 +154,6 @@
   status = 301
   force = true
 
-[[redirects]]
-from = "/program-management/*"
-to = "/project-management/"
-status = 301
-force = true
-
-[[redirects]]
-from = "/en/program-management/*"
-to = "/en/project-management/"
-status = 301
-force = true
-
 # Old CV filename. The current one-page resume is cv-krotov-1p.pdf.
 [[redirects]]
   from = "/assets/cv-krotov.pdf"
