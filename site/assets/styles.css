@@ -163,7 +163,9 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 .brand { display: flex; align-items: center; gap: 12px; margin-right: 0; flex: 0 0 auto; min-width: 0; }
-.brand-mark { color: var(--accent); flex: none; }
+.brand-mark { color: var(--accent); flex: none; line-height: 0; }
+.brand-mark img { display: block; width: 40px; height: 40px; border-radius: 8px; }
+.footer-brand .brand-mark img { width: 34px; height: 34px; }
 .brand-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; min-width: 0; }
 .brand-text strong {
   font-family: var(--font-display);
