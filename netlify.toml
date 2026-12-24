@@ -166,6 +166,13 @@ to = "/en/project-management/"
 status = 301
 force = true
 
+# Old CV filename. The current one-page resume is cv-krotov-1p.pdf.
+[[redirects]]
+  from = "/assets/cv-krotov.pdf"
+  to = "/assets/cv-krotov-1p.pdf"
+  status = 301
+  force = true
+
 # Security headers. HSTS is already sent by Netlify
 # (strict-transport-security: max-age=31536000).
 [[headers]]
